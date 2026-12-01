@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile Card Generator</title>
+    <style>
+        body { font-family: Arial; text-align: center; background: #f0f0f0; }
+        .card { background: white; width: 300px; margin: 20px auto; padding: 20px; border-radius: 15px; box-shadow: 0 0 10px gray; }
+        .card img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; }
+        input { width: 250px; padding: 10px; margin: 5px; border-radius: 8px; border: 1px solid #ccc; }
+        button { padding: 10px 20px; background: blue; color: white; border: none; border-radius: 8px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Profile Card Generator</h1>
+    <form method="POST">
+        <input type="text" name="name" placeholder="Enter Name" required><br>
+        <input type="text" name="bio" placeholder="Enter Bio" required><br>
+        <input type="text" name="image" placeholder="Enter Image URL" required><br>
+        <button type="submit">Generate Card</button>
+    </form>
+
+    {% if profile %}
+    <div class="card">
+        <img src="{{ profile.image }}" alt="Profile">
+        <h2>{{ profile.name }}</h2>
+        <p>{{ profile.bio }}</p>
+    </div>
+    {% endif %}
+</body>
+</html>
