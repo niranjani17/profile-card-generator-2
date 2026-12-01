@@ -2,15 +2,17 @@ from flask import Flask, render_template, request
 
 app = Flask(__name__)
 
-@app.route('/', methods=['GET', 'POST'])
+@app.route('/')
 def home():
-    profile = None
-    if request.method == 'POST':
-        name = request.form['name']
-        bio = request.form['bio']
-        image = request.form['image']
-        profile = {'name': name, 'bio': bio, 'image': image}
-    return render_template('index.html', profile=profile)
+    return render_template('index.html')
+
+@app.route('/generate', methods=['POST'])
+def generate():
+    name = request.form['name']
+    bio = request.form['bio']
+    image = request.form['image']
+    color = request.form.get('color', '#6C63FF')
+    return render_template('card.html', name=name, bio=bio, image=image, color=color)
 
 if __name__ == '__main__':
     app.run(debug=True)
