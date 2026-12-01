@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>{{ name }} - Profile Card</title>
+<style>
+body { font-family: Arial; text-align: center; background: #f0f2f5; padding: 20px; }
+.card { background: white; width: 320px; margin: 30px auto; padding: 0 0 25px 0; border-radius: 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.15); overflow: hidden; }
+.top { background: {{ color }}; height: 120px; }
+.card img { width: 130px; height: 130px; border-radius: 50%; object-fit: cover; border: 5px solid white; margin-top: -65px; }
+h2 { margin: 10px 0 5px 0; }
+p { color: #666; padding: 0 20px; }
+.btn { display: inline-block; margin-top: 15px; padding: 10px 20px; background: {{ color }}; color: white; text-decoration: none; border-radius: 20px; }
+</style>
+</head>
+<body>
+<div class="card">
+<div class="top"></div>
+<img src="{{ image }}">
+<h2>{{ name }}</h2>
+<p>{{ bio }}</p>
+<a class="btn" href="/">Make Another Card</a>
+</div>
+<p>Made with ❤️</p>
+</body>
+</html>
